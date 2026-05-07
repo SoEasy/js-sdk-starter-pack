@@ -1,0 +1,42 @@
+{
+  "compilerOptions": {
+    "allowUnusedLabels": true,
+    "rootDir": "src",
+    "experimentalDecorators": true,
+    "noEmitHelpers": false,
+    "module": "esnext",
+    "moduleResolution": "node",
+    "sourceMap": true,
+    "target": "es2015",
+    "removeComments": false,
+    "resolveJsonModule": true,
+    "noImplicitAny": true,
+    "noUnusedLocals": false,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "importHelpers": false,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "jsx": "react-jsxdev",
+    "lib": [
+      "dom",
+      "es2024"
+    ],
+    "baseUrl": "./src",
+    "paths": {
+      "*": [
+        "*"
+      ]
+    },
+    "types": [
+      "@types/node",
+      "vitest",
+      "vitest/globals",
+      "vitest/jsdom"
+    ]
+  },
+  "exclude": [
+    "node_modules",
+    "build"
+  ]
+}

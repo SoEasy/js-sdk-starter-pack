@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SDK E2E Test Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+    .status {
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 5px;
+      background: #f0f0f0;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      cursor: pointer;
+    }
+    #results {
+      margin-top: 20px;
+      padding: 10px;
+      background: #e8f4f8;
+      border-radius: 5px;
+      min-height: 100px;
+    }
+  </style>
+
+  <script src="/build/sdk/init.js"></script>
+</head>
+<body>
+  <h1>SDK E2E Test Page</h1>
+
+  <div class="status">
+    <h2>SDK Status</h2>
+    <div id="status">Loading...</div>
+  </div>
+
+  <div>
+    <h2>Actions</h2>
+    <button id="ping-btn" onclick="callPing()">Call ping()</button>
+    <button id="clear-results" onclick="clearResults()">Clear results</button>
+  </div>
+
+  <div id="results">
+    <h3>Results:</h3>
+    <div id="results-content"></div>
+  </div>
+
+  <script>
+    window.testResults = {
+      sdkLoaded: false,
+      queueProcessed: false,
+      pingCalls: []
+    };
+
+    function checkSDKStatus() {
+      const status = document.getElementById('status');
+      if (window.MySDK && window.MySDK.queue !== undefined) {
+        status.innerHTML = 'SDK loaded. Queue length: ' + window.MySDK.queue.length;
+        window.testResults.sdkLoaded = true;
+
+        if (window.MySDK.queue.length === 0) {
+          window.testResults.queueProcessed = true;
+        }
+      } else {
+        status.innerHTML = 'SDK not loaded';
+      }
+    }
+
+    async function callPing() {
+      const resultsDiv = document.getElementById('results-content');
+
+      try {
+        const result = await MySDK('ping');
+        const timestamp = new Date().toISOString();
+
+        window.testResults.pingCalls.push({ timestamp, result });
+        resultsDiv.innerHTML += '<p>[' + timestamp + '] ping() = ' + result + '</p>';
+      } catch (error) {
+        resultsDiv.innerHTML += '<p style="color: red;">[Error] ' + error.message + '</p>';
+      }
+    }
+
+    function clearResults() {
+      document.getElementById('results-content').innerHTML = '';
+      window.testResults.pingCalls = [];
+    }
+
+    setInterval(checkSDKStatus, 1000);
+    checkSDKStatus();
+  </script>
+</body>
+</html>

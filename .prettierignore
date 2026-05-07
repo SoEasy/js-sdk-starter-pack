@@ -1,0 +1,14 @@
+public
+coverage
+
+.idea
+.vscode
+.DS_Store
+jq
+
+build
+deploy
+
+/**/*.log
+/**/*.json
+/**/*.md

@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "allowUnusedLabels": false,
+    "noUnusedLocals": true,
+    "jsx": "react-jsx"
+  },
+  "exclude": [
+    "node_modules",
+    "build",
+    "playwright.config.ts"
+  ]
+}

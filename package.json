@@ -1,0 +1,45 @@
+{
+  "name": "js-sdk-starter",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "scripts": {
+    "build:sdk": "NODE_ENV=prod node ./config/sdk.build.js",
+    "build:sdk:stage": "NODE_ENV=dev node ./config/sdk.build.js",
+    "build:sdk:pre": "NODE_ENV=pre node ./config/sdk.build.js",
+    "build:sdk:local": "NODE_ENV=local node ./config/sdk.build.js",
+    "test": "vitest --run",
+    "test:e2e:sdk": "yarn build:sdk:local && playwright test",
+    "test:e2e:sdk:ui": "playwright test --ui",
+    "test:e2e:sdk:headed": "playwright test --headed",
+    "lint-typescript": "eslint --quiet --ext .ts,.tsx src/",
+    "lint-typescript-fix": "eslint --fix --ext .ts,.tsx src/",
+    "typechecking": "tsc -p ./tsconfig.build.json --noEmit"
+  },
+  "dependencies": {
+    "esbuild": "0.25.11"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1",
+    "@types/node": "17.0.32",
+    "eslint": "9.27.0",
+    "http-server": "14.1.1",
+    "jsdom": "27.2.0",
+    "playwright": "1.56.1",
+    "typescript": "5.7.2",
+    "vitest": "2.1.9",
+    "vite-tsconfig-paths": "5.1.4"
+  },
+  "pre-commit": [
+    "lint-typescript",
+    "typechecking"
+  ],
+  "husky": {
+    "hooks": {
+      "pre-push": [
+        "yarn typechecking"
+      ]
+    }
+  }
+}
